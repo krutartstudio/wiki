@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+  <%- include('partials/head', {title: template('branding.prettyName'), formatUrl, pathPrefix}) %>
+  <body>
+
+    <header id="masthead" class="masthead" role="banner">
+      <div class="container">
+        <%- include('partials/userTools') %>
+      </div>
+    </header>
+
+    <div id="main-search-page">
+      <div class="main-item">
+        <%- include('partials/branding', {context: 'home', formatUrl}) %>
+        <div class="tagline">
+          <p><%- template('landing.tagline') %> <%- template('landing.quickLink') %></p>
+        </div>
+        <%- include('partials/search', {style: 'homepage', focus: 'autofocus', msgOnFocus: template('search.placeholder'), formatUrl}) %>
+
+        <% if (locals.all && locals.all.length > 0) { %>
+          <div class="folder-list-container" style="margin-top: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">
+            <h3 style="color: #5f6368; font-size: 16px; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 0.5px;">Locations</h3>
+            <ul class="folder-list" style="list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px;">
+              <% all.forEach(item => { %>
+                <li>
+                  <a href="<%= formatUrl(item.path) %>" class="drive-item" style="display: flex; align-items: center; padding: 15px; background: white; border: 1px solid #dadce0; border-radius: 8px; text-decoration: none; color: #3c4043; transition: box-shadow 0.2s;">
+                    <% if (item.kind === 'drive#drive' || item.id.startsWith('root_')) { %>
+                      <svg viewBox="0 0 24 24" width="24" height="24" style="margin-right: 12px; fill: #5f6368;"><path d="M6.05 13h11.9l-2.6-4.5H8.65L6.05 13zm11.25-1.5L12 2 6.7 11.5h10.6zM4.6 14.5l2.65 4.5h11.9l-2.65-4.5H4.6z"/></svg>
+                    <% } else { %>
+                      <svg viewBox="0 0 24 24" width="24" height="24" style="margin-right: 12px; fill: #5f6368;"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+                    <% } %>
+                    <span style="font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><%= item.prettyName || item.name %></span>
+                  </a>
+                </li>
+              <% }) %>
+            </ul>
+          </div>
+        <% } %>
+        <div class="featured-cat">
+          <% if (modules.length) {
+            modules.forEach((module, i, all) => {
+          %>
+            <%- include('partials/landingModule', module) %>
+          <%  })
+           } %>
+        </div>
+
+      </div>
+      <%- include('partials/footer', {style: 'homepage', pageType: 'homepage', formatUrl}) %>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+<div class="drive-selector">
+  <% if (availableDrives && availableDrives.length > 1) { %>
+    <div class="dropdown">
+      <button class="drive-selector-button btn btn-outline-secondary dropdown-toggle" 
+              type="button" 
+              id="driveSelectorDropdown" 
+              data-toggle="dropdown" 
+              aria-haspopup="true" 
+              aria-expanded="false">
+        <i class="fa fa-cloud"></i>
+        <span class="drive-name"><%= currentDriveConfig ? currentDriveConfig.name : 'Select Drive' %></span>
+      </button>
+      <div class="dropdown-menu" aria-labelledby="driveSelectorDropdown">
+        <% availableDrives.forEach(function(drive) { %>
+          <a class="dropdown-item <%= drive.id === currentDriveId ? 'active' : '' %>" 
+             href="<%= formatDriveUrl('/', drive.id) %>">
+            <% if (drive.primary) { %>
+              <i class="fa fa-star text-warning"></i>
+            <% } %>
+            <%= drive.name %>
+            <small class="text-muted">(<%= drive.type %>)</small>
+          </a>
+        <% }) %>
+      </div>
+    </div>
+  <% } else if (currentDriveConfig) { %>
+    <div class="current-drive">
+      <i class="fa fa-cloud"></i>
+      <span class="drive-name"><%= currentDriveConfig.name %></span>
+    </div>
+  <% } %>
+</div>

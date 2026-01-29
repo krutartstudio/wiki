@@ -1,0 +1,19 @@
+# Dependencies - THIS IS THE MOST IMPORTANT LINE
+node_modules/
+
+# System Files
+.DS_Store
+Thumbs.db
+*.log
+
+# Environment Variables (Keep secrets out of Git!)
+.env
+config/local.yaml
+server/.auth.json
+context.md
+# Build Artifacts (Optional: verify if you want to commit compiled CSS)
+# public/css/*.map
+
+# IDE Settings (Optional)
+.vscode/
+.idea/
